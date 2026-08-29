@@ -1,0 +1,36 @@
+{
+  "name": "@duskmoon/pi-starship-footer",
+  "version": "0.1.0",
+  "description": "Starship-powered statusline for Pi coding agent",
+  "main": "index.ts",
+  "files": [
+    "index.ts",
+    "pi-starship-footer.toml",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "starship",
+    "statusline",
+    "footer"
+  ],
+  "author": "duskmoon314",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:duskmoon314/pi-starship-footer.git"
+  },
+  "homepage": "https://github.com/duskmoon314/pi-starship-footer",
+  "bugs": {
+    "url": "https://github.com/duskmoon314/pi-starship-footer/issues"
+  }
+}

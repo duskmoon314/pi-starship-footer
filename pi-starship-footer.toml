@@ -1,0 +1,120 @@
+# pi-starship-footer configuration
+#
+# Line 1: token stats, context, cost | session time, model [thinking] (provider)
+# Line 2: directory, git branch/status, languages (auto-detected)
+
+add_newline = false
+format = '''
+${env_var.PI_INPUT} ${env_var.PI_OUTPUT} ${env_var.PI_CACHE_READ} ${env_var.PI_CACHE_WRITE} ${env_var.PI_CACHE_HIT} ${env_var.PI_CONTEXT} ${env_var.PI_COST} $fill ${env_var.PI_SESSION_TIME} ${env_var.PI_MODEL} ${env_var.PI_THINKING} \(${env_var.PI_PROVIDER}\)
+$directory$git_branch$git_status $fill $nodejs$python$rust
+'''
+
+[fill]
+symbol = ' '
+
+# ===== Line 1: Token Stats =====
+
+[env_var.PI_INPUT]
+variable = 'PI_INPUT'
+format = '[$env_value]($style)'
+style = 'dim'
+
+[env_var.PI_OUTPUT]
+variable = 'PI_OUTPUT'
+format = '[$env_value]($style)'
+style = 'dim'
+
+[env_var.PI_CACHE_READ]
+variable = 'PI_CACHE_READ'
+format = '[$env_value]($style)'
+style = 'dim'
+
+[env_var.PI_CACHE_WRITE]
+variable = 'PI_CACHE_WRITE'
+format = '[$env_value]($style)'
+style = 'dim'
+
+[env_var.PI_CACHE_HIT]
+variable = 'PI_CACHE_HIT'
+format = '[󰑐 $env_value]($style)'
+style = 'dim green'
+
+# ===== Line 1: Context & Cost =====
+
+[env_var.PI_CONTEXT]
+variable = 'PI_CONTEXT'
+format = '[$env_value]($style)'
+style = 'bold green'
+
+[env_var.PI_COST]
+variable = 'PI_COST'
+format = '[$env_value]($style)'
+style = 'bold yellow'
+
+# ===== Line 1: Model Info =====
+
+[env_var.PI_SESSION_TIME]
+variable = 'PI_SESSION_TIME'
+format = '⏱ [$env_value]($style)'
+style = 'dim'
+
+[env_var.PI_MODEL]
+variable = 'PI_MODEL'
+format = '[$env_value]($style)'
+style = 'bold cyan'
+
+# Brackets live here so they disappear when thinking is off (var is unset)
+[env_var.PI_THINKING]
+variable = 'PI_THINKING'
+format = '[\[$env_value\]]($style)'
+style = 'bold yellow'
+
+[env_var.PI_PROVIDER]
+variable = 'PI_PROVIDER'
+format = '[$env_value]($style)'
+style = 'dim'
+
+# ===== Line 2: Directory & Git =====
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+style = 'bold cyan'
+format = '[󰉋 $path]($style) '
+
+[git_branch]
+symbol = '󰊢 '
+style = 'bold purple'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = 'bold red'
+format = '[$all_status$ahead_behind]($style) '
+
+# ===== Line 2: Languages (auto-detected) =====
+
+[nodejs]
+symbol = '󰎙'
+style = 'bold green'
+format = '[$symbol ($version)]($style) '
+detect_extensions = ['js', 'ts', 'mjs', 'cjs']
+detect_files = ['package.json', '.nvmrc', 'tsconfig.json']
+
+[python]
+symbol = '󰌠'
+style = 'bold yellow'
+format = '[$symbol ($version)]($style) '
+detect_extensions = ['py']
+detect_files = [
+    'pyproject.toml',
+    'setup.py',
+    'requirements.txt',
+    '.python-version',
+]
+
+[rust]
+symbol = '󱘗'
+style = 'bold orange'
+format = '[$symbol ($version)]($style) '
+detect_extensions = ['rs']
+detect_files = ['Cargo.toml']
